@@ -33,4 +33,8 @@ grey
 red
 
 */
+
+bool load_bmp(Picture& img, const char filename[]);
+void blank(Picture& img, int w, int h);
+
 #endif // PICTURE_H
