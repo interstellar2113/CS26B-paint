@@ -60,3 +60,48 @@ void blank(Picture& img, int w, int h) {
         y++;
     }
 }
+
+void set_pixel(Picture& img, int x, int y, int colour[]) {
+    if (x >= 0 && x < img.W && y >= 0 && y < img.H) {
+        img.pic[y][x][0] = colour[0];
+        img.pic[y][x][1] = colour[1];
+        img.pic[y][x][2] = colour[2];
+    }
+}
+
+void square(Picture& img, int left, int top, int size, int colour[]) {
+    int y = top;
+    while (y < top + size) {
+        int x = left;
+        while (x < left + size) {
+            set_pixel(img, x, y, colour);
+            x++;
+        }
+        y++;
+    }
+}
+
+void line(Picture& img, int x1, int y1, int x2, int y2, int size, int colour[]) {
+    int dx = x2 - x1;
+    int dy = y2 - y1;
+    int steps = dx;
+    if (steps < 0) {
+        steps = -steps;
+    }
+    if (dy > steps) {
+        steps = dy;
+    }
+    if (-dy > steps) {
+        steps = -dy;
+    }
+    if (steps == 0) {
+        steps = 1;
+    }
+    int i = 0;
+    while (i <= steps) {
+        int x = x1 + dx * i / steps;
+        int y = y1 + dy * i / steps;
+        square(img, x - size / 2, y - size / 2, size, colour);
+        i++;
+    }
+}
