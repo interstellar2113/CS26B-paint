@@ -39,5 +39,11 @@ void blank(Picture& img, int w, int h);
 void set_pixel(Picture& img, int x, int y, int colour[]);
 void square(Picture& img, int left, int top, int size, int colour[]);
 void line(Picture& img, int x1, int y1, int x2, int y2, int size, int colour[]);
+int get_radius(int x1, int y1, int x2, int y2);
+void rectangle(Picture& img, int x1, int y1, int x2, int y2, int size, int colour[]);
+void circle(Picture& img, int cx, int cy, int r, int size, int colour[]);
+void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, int size, int colour[]);
+void arc(Picture& img, int cx, int cy, int r, int size, int colour[]);
+void shape(Picture& img, char tool, int xs[], int ys[], int size, int colour[]);
 
 #endif // PICTURE_H

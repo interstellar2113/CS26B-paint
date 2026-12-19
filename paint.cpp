@@ -12,12 +12,35 @@ const int key_up = 265;
 
 void show_controls() {
     cout << endl;
-    cout << "hold the left mouse button and move to draw" << endl;
+    cout << "tools (press the key, then use the mouse)" << endl;
+    cout << "P pen   L line   R rectangle   O circle" << endl;
+    cout << "T triangle   A arc" << endl;
     cout << endl;
     cout << "1 to 9 pick a colour" << endl;
     cout << "up and down arrows change the brush size" << endl;
     cout << "H help   Q quit" << endl;
     cout << endl;
+}
+
+void tool_help(char tool) {
+    if (tool == 'P') {
+        cout << "pen: hold the left mouse button and move" << endl;
+    }
+    else if (tool == 'L') {
+        cout << "line: click the start, then the end" << endl;
+    }
+    else if (tool == 'R') {
+        cout << "rectangle: click one corner, then the opposite corner" << endl;
+    }
+    else if (tool == 'O') {
+        cout << "circle: click the centre, then a point on the edge" << endl;
+    }
+    else if (tool == 'T') {
+        cout << "triangle: click the three corners" << endl;
+    }
+    else if (tool == 'A') {
+        cout << "arc: click the centre, then a point on the edge (the top half is drawn)" << endl;
+    }
 }
 
 int main() {
@@ -38,8 +61,14 @@ int main() {
     int size = 4;
     int last_x = 0;
     int last_y = 0;
+    char tool = 'P';
+    char keys[] = "PLROTA";
+    int xs[3];
+    int ys[3];
+    int clicks = 0;
 
     show_controls();
+    tool_help(tool);
 
     while (display(img, 60)) {
         Position pos = get_mouse_pos();
@@ -70,14 +99,41 @@ int main() {
             cout << "brush size " << size << endl;
         }
 
-        if (is_mouse_left_pressed()) {
+        int t = 0;
+        while (keys[t] != '\0') {
+            if (is_key_pressed(keys[t])) {
+                tool = keys[t];
+                clicks = 0;
+                tool_help(tool);
+            }
+            t++;
+        }
+
+        if (tool == 'P' && is_mouse_left_pressed()) {
             last_x = pos.x;
             last_y = pos.y;
         }
-        if (is_mouse_left_down()) {
+        if (tool == 'P' && is_mouse_left_down()) {
             line(img, last_x, last_y, pos.x, pos.y, size, colour);
             last_x = pos.x;
             last_y = pos.y;
+        }
+
+        if (tool != 'P' && is_mouse_left_pressed()) {
+            xs[clicks] = pos.x;
+            ys[clicks] = pos.y;
+            clicks++;
+            int needed = 2;
+            if (tool == 'T') {
+                needed = 3;
+            }
+            if (clicks < needed) {
+                cout << "now click point " << clicks + 1 << endl;
+            }
+            else {
+                clicks = 0;
+                shape(img, tool, xs, ys, size, colour);
+            }
         }
     }
 

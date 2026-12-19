@@ -105,3 +105,81 @@ void line(Picture& img, int x1, int y1, int x2, int y2, int size, int colour[]) 
         i++;
     }
 }
+
+int get_radius(int x1, int y1, int x2, int y2) {
+    int d = (x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1);
+    int r = 0;
+    while ((r + 1) * (r + 1) <= d) {
+        r++;
+    }
+    return r;
+}
+
+void rectangle(Picture& img, int x1, int y1, int x2, int y2, int size, int colour[]) {
+    line(img, x1, y1, x2, y1, size, colour);
+    line(img, x2, y1, x2, y2, size, colour);
+    line(img, x2, y2, x1, y2, size, colour);
+    line(img, x1, y2, x1, y1, size, colour);
+}
+
+void circle(Picture& img, int cx, int cy, int r, int size, int colour[]) {
+    int inner = r - size;
+    if (inner < 0) {
+        inner = 0;
+    }
+    int y = cy - r;
+    while (y <= cy + r) {
+        int x = cx - r;
+        while (x <= cx + r) {
+            int d = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+            if (d <= r * r && d >= inner * inner) {
+                set_pixel(img, x, y, colour);
+            }
+            x++;
+        }
+        y++;
+    }
+}
+
+void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, int size, int colour[]) {
+    line(img, x1, y1, x2, y2, size, colour);
+    line(img, x2, y2, x3, y3, size, colour);
+    line(img, x3, y3, x1, y1, size, colour);
+}
+
+void arc(Picture& img, int cx, int cy, int r, int size, int colour[]) {
+    int inner = r - size;
+    if (inner < 0) {
+        inner = 0;
+    }
+    int y = cy - r;
+    while (y <= cy) {
+        int x = cx - r;
+        while (x <= cx + r) {
+            int d = (x - cx) * (x - cx) + (y - cy) * (y - cy);
+            if (d <= r * r && d >= inner * inner) {
+                set_pixel(img, x, y, colour);
+            }
+            x++;
+        }
+        y++;
+    }
+}
+
+void shape(Picture& img, char tool, int xs[], int ys[], int size, int colour[]) {
+    if (tool == 'L') {
+        line(img, xs[0], ys[0], xs[1], ys[1], size, colour);
+    }
+    else if (tool == 'R') {
+        rectangle(img, xs[0], ys[0], xs[1], ys[1], size, colour);
+    }
+    else if (tool == 'O') {
+        circle(img, xs[0], ys[0], get_radius(xs[0], ys[0], xs[1], ys[1]), size, colour);
+    }
+    else if (tool == 'T') {
+        triangle(img, xs[0], ys[0], xs[1], ys[1], xs[2], ys[2], size, colour);
+    }
+    else if (tool == 'A') {
+        arc(img, xs[0], ys[0], get_radius(xs[0], ys[0], xs[1], ys[1]), size, colour);
+    }
+}
