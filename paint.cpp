@@ -16,6 +16,9 @@ void show_controls() {
     cout << "P pen   L line   R rectangle   O circle" << endl;
     cout << "T triangle   A arc" << endl;
     cout << endl;
+    cout << "changes to the whole picture (press once)" << endl;
+    cout << "G grey   D red   N tint   M mirror" << endl;
+    cout << endl;
     cout << "1 to 9 pick a colour" << endl;
     cout << "up and down arrows change the brush size" << endl;
     cout << "H help   Q quit" << endl;
@@ -107,6 +110,19 @@ int main() {
                 tool_help(tool);
             }
             t++;
+        }
+
+        if (is_key_pressed('G')) {
+            grey(img);
+        }
+        if (is_key_pressed('D')) {
+            red(img);
+        }
+        if (is_key_pressed('N')) {
+            tint(img, colour);
+        }
+        if (is_key_pressed('M')) {
+            mirror(img);
         }
 
         if (tool == 'P' && is_mouse_left_pressed()) {

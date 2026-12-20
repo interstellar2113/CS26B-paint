@@ -4,6 +4,8 @@
 #include "picture.h"
 using namespace std;
 
+Picture temp;
+
 bool load_bmp(Picture& img, const char filename[]) {
     ifstream file(filename, ios::in | ios::binary);
     if (!file) {
@@ -181,5 +183,78 @@ void shape(Picture& img, char tool, int xs[], int ys[], int size, int colour[]) 
     }
     else if (tool == 'A') {
         arc(img, xs[0], ys[0], get_radius(xs[0], ys[0], xs[1], ys[1]), size, colour);
+    }
+}
+
+void copy_picture(Picture& from, Picture& to) {
+    to.W = from.W;
+    to.H = from.H;
+    int y = 0;
+    while (y < from.H) {
+        int x = 0;
+        while (x < from.W) {
+            to.pic[y][x][0] = from.pic[y][x][0];
+            to.pic[y][x][1] = from.pic[y][x][1];
+            to.pic[y][x][2] = from.pic[y][x][2];
+            x++;
+        }
+        y++;
+    }
+}
+
+void grey(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            int average = (img.pic[y][x][0] + img.pic[y][x][1] + img.pic[y][x][2]) / 3;
+            img.pic[y][x][0] = average;
+            img.pic[y][x][1] = average;
+            img.pic[y][x][2] = average;
+            x++;
+        }
+        y++;
+    }
+}
+
+void red(Picture& img) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][1] = 0;
+            img.pic[y][x][2] = 0;
+            x++;
+        }
+        y++;
+    }
+}
+
+void tint(Picture& img, int colour[]) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = (img.pic[y][x][0] + colour[0]) / 2;
+            img.pic[y][x][1] = (img.pic[y][x][1] + colour[1]) / 2;
+            img.pic[y][x][2] = (img.pic[y][x][2] + colour[2]) / 2;
+            x++;
+        }
+        y++;
+    }
+}
+
+void mirror(Picture& img) {
+    copy_picture(img, temp);
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = temp.pic[y][img.W - 1 - x][0];
+            img.pic[y][x][1] = temp.pic[y][img.W - 1 - x][1];
+            img.pic[y][x][2] = temp.pic[y][img.W - 1 - x][2];
+            x++;
+        }
+        y++;
     }
 }

@@ -45,5 +45,10 @@ void circle(Picture& img, int cx, int cy, int r, int size, int colour[]);
 void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, int size, int colour[]);
 void arc(Picture& img, int cx, int cy, int r, int size, int colour[]);
 void shape(Picture& img, char tool, int xs[], int ys[], int size, int colour[]);
+void copy_picture(Picture& from, Picture& to);
+void grey(Picture& img);
+void red(Picture& img);
+void tint(Picture& img, int colour[]);
+void mirror(Picture& img);
 
 #endif // PICTURE_H
