@@ -17,7 +17,7 @@ void show_controls() {
     cout << "T triangle   A arc" << endl;
     cout << endl;
     cout << "changes to the whole picture (press once)" << endl;
-    cout << "G grey   D red   N tint   M mirror" << endl;
+    cout << "G grey   D red   N tint   M mirror   B border   F frame" << endl;
     cout << endl;
     cout << "1 to 9 pick a colour" << endl;
     cout << "up and down arrows change the brush size" << endl;
@@ -123,6 +123,20 @@ int main() {
         }
         if (is_key_pressed('M')) {
             mirror(img);
+        }
+        if (is_key_pressed('B')) {
+            cout << "type the border size and press enter" << endl;
+            int n = read_number(img);
+            if (n > 0) {
+                border(img, n, colour);
+            }
+        }
+        if (is_key_pressed('F')) {
+            cout << "type the frame size and press enter" << endl;
+            int n = read_number(img);
+            if (n > 0) {
+                frame(img, n);
+            }
         }
 
         if (tool == 'P' && is_mouse_left_pressed()) {

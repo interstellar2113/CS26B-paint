@@ -1,10 +1,15 @@
 // Roll number: BSCS26094
 
+#include <iostream>
 #include <fstream>
 #include "picture.h"
+#include "helper.h"
 using namespace std;
 
 Picture temp;
+
+const int key_enter = 257;
+const int key_backspace = 259;
 
 bool load_bmp(Picture& img, const char filename[]) {
     ifstream file(filename, ios::in | ios::binary);
@@ -253,6 +258,87 @@ void mirror(Picture& img) {
             img.pic[y][x][0] = temp.pic[y][img.W - 1 - x][0];
             img.pic[y][x][1] = temp.pic[y][img.W - 1 - x][1];
             img.pic[y][x][2] = temp.pic[y][img.W - 1 - x][2];
+            x++;
+        }
+        y++;
+    }
+}
+
+int read_number(Picture& img) {
+    int number = 0;
+    int digits = 0;
+    while (display(img, 60)) {
+        int d = 0;
+        while (d <= 9) {
+            if (is_key_pressed('0' + d) && digits < 4) {
+                number = number * 10 + d;
+                digits++;
+                cout << "number: " << number << endl;
+            }
+            d++;
+        }
+        if (is_key_pressed(key_backspace) && digits > 0) {
+            number = number / 10;
+            digits--;
+            cout << "number: " << number << endl;
+        }
+        if (is_key_pressed(key_enter)) {
+            return number;
+        }
+    }
+    return 0;
+}
+
+void border(Picture& img, int size, int colour[]) {
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            if (x < size || y < size || x >= img.W - size || y >= img.H - size) {
+                set_pixel(img, x, y, colour);
+            }
+            x++;
+        }
+        y++;
+    }
+}
+
+void frame(Picture& img, int size) {
+    if (img.W + 2 * size > 1000) {
+        size = (1000 - img.W) / 2;
+    }
+    if (img.H + 2 * size > 1000) {
+        size = (1000 - img.H) / 2;
+    }
+    if (size < 1) {
+        return;
+    }
+    int brown[3] = {110, 60, 20};
+    int gold[3] = {220, 170, 40};
+    int gold_size = size / 4;
+    if (gold_size < 1) {
+        gold_size = 1;
+    }
+    copy_picture(img, temp);
+    img.W = temp.W + 2 * size;
+    img.H = temp.H + 2 * size;
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            int old_x = x - size;
+            int old_y = y - size;
+            if (old_x >= 0 && old_x < temp.W && old_y >= 0 && old_y < temp.H) {
+                img.pic[y][x][0] = temp.pic[old_y][old_x][0];
+                img.pic[y][x][1] = temp.pic[old_y][old_x][1];
+                img.pic[y][x][2] = temp.pic[old_y][old_x][2];
+            }
+            else if (old_x >= -gold_size && old_x < temp.W + gold_size && old_y >= -gold_size && old_y < temp.H + gold_size) {
+                set_pixel(img, x, y, gold);
+            }
+            else {
+                set_pixel(img, x, y, brown);
+            }
             x++;
         }
         y++;

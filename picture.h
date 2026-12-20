@@ -50,5 +50,8 @@ void grey(Picture& img);
 void red(Picture& img);
 void tint(Picture& img, int colour[]);
 void mirror(Picture& img);
+int read_number(Picture& img);
+void border(Picture& img, int size, int colour[]);
+void frame(Picture& img, int size);
 
 #endif // PICTURE_H
