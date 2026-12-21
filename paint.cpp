@@ -14,10 +14,11 @@ void show_controls() {
     cout << endl;
     cout << "tools (press the key, then use the mouse)" << endl;
     cout << "P pen   L line   R rectangle   O circle" << endl;
-    cout << "T triangle   A arc" << endl;
+    cout << "T triangle   A arc   C crop" << endl;
     cout << endl;
     cout << "changes to the whole picture (press once)" << endl;
     cout << "G grey   D red   N tint   M mirror   B border   F frame" << endl;
+    cout << "Z scale   X stretch" << endl;
     cout << endl;
     cout << "1 to 9 pick a colour" << endl;
     cout << "up and down arrows change the brush size" << endl;
@@ -44,6 +45,9 @@ void tool_help(char tool) {
     else if (tool == 'A') {
         cout << "arc: click the centre, then a point on the edge (the top half is drawn)" << endl;
     }
+    else if (tool == 'C') {
+        cout << "crop: click one corner, then the opposite corner" << endl;
+    }
 }
 
 int main() {
@@ -65,7 +69,7 @@ int main() {
     int last_x = 0;
     int last_y = 0;
     char tool = 'P';
-    char keys[] = "PLROTA";
+    char keys[] = "PLROTAC";
     int xs[3];
     int ys[3];
     int clicks = 0;
@@ -138,6 +142,22 @@ int main() {
                 frame(img, n);
             }
         }
+        if (is_key_pressed('Z')) {
+            cout << "type the new size in percent (50 is half, 200 is double) and press enter" << endl;
+            int n = read_number(img);
+            if (n > 0) {
+                scale(img, n);
+            }
+        }
+        if (is_key_pressed('X')) {
+            cout << "type the new width and press enter" << endl;
+            int w = read_number(img);
+            cout << "type the new height and press enter" << endl;
+            int h = read_number(img);
+            if (w > 0 && h > 0) {
+                stretch(img, w, h);
+            }
+        }
 
         if (tool == 'P' && is_mouse_left_pressed()) {
             last_x = pos.x;
@@ -162,7 +182,12 @@ int main() {
             }
             else {
                 clicks = 0;
-                shape(img, tool, xs, ys, size, colour);
+                if (tool == 'C') {
+                    crop(img, xs[0], ys[0], xs[1], ys[1]);
+                }
+                else {
+                    shape(img, tool, xs, ys, size, colour);
+                }
             }
         }
     }

@@ -344,3 +344,86 @@ void frame(Picture& img, int size) {
         y++;
     }
 }
+
+void crop(Picture& img, int x1, int y1, int x2, int y2) {
+    if (x1 > x2) {
+        int t = x1;
+        x1 = x2;
+        x2 = t;
+    }
+    if (y1 > y2) {
+        int t = y1;
+        y1 = y2;
+        y2 = t;
+    }
+    if (x1 < 0) {
+        x1 = 0;
+    }
+    if (y1 < 0) {
+        y1 = 0;
+    }
+    if (x2 > img.W - 1) {
+        x2 = img.W - 1;
+    }
+    if (y2 > img.H - 1) {
+        y2 = img.H - 1;
+    }
+    if (x1 > x2 || y1 > y2) {
+        return;
+    }
+    copy_picture(img, temp);
+    img.W = x2 - x1 + 1;
+    img.H = y2 - y1 + 1;
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            img.pic[y][x][0] = temp.pic[y + y1][x + x1][0];
+            img.pic[y][x][1] = temp.pic[y + y1][x + x1][1];
+            img.pic[y][x][2] = temp.pic[y + y1][x + x1][2];
+            x++;
+        }
+        y++;
+    }
+}
+
+void stretch(Picture& img, int new_w, int new_h) {
+    if (new_w < 1) {
+        new_w = 1;
+    }
+    if (new_w > 1000) {
+        new_w = 1000;
+    }
+    if (new_h < 1) {
+        new_h = 1;
+    }
+    if (new_h > 1000) {
+        new_h = 1000;
+    }
+    copy_picture(img, temp);
+    img.W = new_w;
+    img.H = new_h;
+    int y = 0;
+    while (y < img.H) {
+        int x = 0;
+        while (x < img.W) {
+            int old_x = x * temp.W / new_w;
+            int old_y = y * temp.H / new_h;
+            img.pic[y][x][0] = temp.pic[old_y][old_x][0];
+            img.pic[y][x][1] = temp.pic[old_y][old_x][1];
+            img.pic[y][x][2] = temp.pic[old_y][old_x][2];
+            x++;
+        }
+        y++;
+    }
+}
+
+void scale(Picture& img, int percent) {
+    if (img.W * percent / 100 > 1000) {
+        percent = 1000 * 100 / img.W;
+    }
+    if (img.H * percent / 100 > 1000) {
+        percent = 1000 * 100 / img.H;
+    }
+    stretch(img, img.W * percent / 100, img.H * percent / 100);
+}

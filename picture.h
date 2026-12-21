@@ -53,5 +53,8 @@ void mirror(Picture& img);
 int read_number(Picture& img);
 void border(Picture& img, int size, int colour[]);
 void frame(Picture& img, int size);
+void crop(Picture& img, int x1, int y1, int x2, int y2);
+void stretch(Picture& img, int new_w, int new_h);
+void scale(Picture& img, int percent);
 
 #endif // PICTURE_H
