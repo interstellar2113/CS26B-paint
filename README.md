@@ -123,32 +123,32 @@ will lose these marks.
 
 **How to use my program (controls):**
 
--compile with picture.cpp added: g++ paint.cpp picture.cpp helper.cpp -o paint_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
--type a bmp file name (like test.bmp) or new for a white canvas
--click on the window first then use the keys
--P pen, E eraser, L line, R rectangle, O circle, T triangle, A arc, C crop, W text
--G grey, D red, N tint, M mirror, B border, F frame, Z scale, X stretch
--1 to 9 change the colour and right click takes the colour from the picture
--up and down arrows change the size of the brushes
--U undo, S save, Esc cancel, H help, Q quit
+- compile with picture.cpp added: g++ paint.cpp picture.cpp helper.cpp -o paint_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
+- type a bmp file name (like test.bmp) or new for a white canvas
+- click on the window first then use the keys
+- P pen, E eraser, L line, R rectangle, O circle, T triangle, A arc, C crop, W text
+- G grey, D red, N tint, M mirror, B border, F frame, Z scale, X stretch
+- 1 to 9 change the colour and right click takes the colour from the picture
+- up and down arrows change the size of the brushes
+- U undo, S save, Esc cancel, H help, Q quit
 **Features that work:**
 
--opens a 24 bit bmp or starts with a blank canvas
--all the functions from the manual work: stretch, scale, crop, border, frame, mirror, text, shape, rectangle, circle, triangle, arc, line, read_number, tint, grey, red
--text uses my own 5 by 7 font
+- opens a 24 bit bmp or starts with a blank canvas
+- all the functions from the manual work: stretch, scale, crop, border, frame, mirror, text, shape, rectangle, circle, triangle, arc, line, read_number, tint, grey, red
+- text uses my own 5 by 7 font
 
 **Extra features (bonus):**
 
--undo
--save as output.bmp
--eraser
--right click colour picker
--pen joins the points so lines have no gaps
--Esc cancels a shape, number or text
+- undo
+- save as output.bmp
+- eraser
+- right click colour picker
+- pen joins the points so lines have no gaps
+- esc cancels a shape, number or text
 
 **Known problems / things that do not work:**
 
 - shapes do not show a preview while you click the points, the shape appears after the last click
--text only has capital letters, numbers and spaces
--the picture can not be bigger than 1000 by 1000
--only 24 bit bmp files open
+- text only has capital letters, numbers and spaces
+- the picture can not be bigger than 1000 by 1000
+- only 24 bit bmp files open
