@@ -132,7 +132,7 @@ will lose these marks.
 - up and down arrows change the size of the brushes
 - U undo, S save, Esc cancel, H help, Q quit
 **Features that work:**
-
+  
 - opens a 24 bit bmp or starts with a blank canvas
 - all the functions from the manual work: stretch, scale, crop, border, frame, mirror, text, shape, rectangle, circle, triangle, arc, line, read_number, tint, grey, red
 - text uses my own 5 by 7 font
