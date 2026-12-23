@@ -14,7 +14,7 @@ void show_controls() {
     cout << endl;
     cout << "tools (press the key, then use the mouse)" << endl;
     cout << "P pen   L line   R rectangle   O circle" << endl;
-    cout << "T triangle   A arc   C crop" << endl;
+    cout << "T triangle   A arc   C crop   W text" << endl;
     cout << endl;
     cout << "changes to the whole picture (press once)" << endl;
     cout << "G grey   D red   N tint   M mirror   B border   F frame" << endl;
@@ -48,6 +48,9 @@ void tool_help(char tool) {
     else if (tool == 'C') {
         cout << "crop: click one corner, then the opposite corner" << endl;
     }
+    else if (tool == 'W') {
+        cout << "text: click where the text should start" << endl;
+    }
 }
 
 int main() {
@@ -69,10 +72,11 @@ int main() {
     int last_x = 0;
     int last_y = 0;
     char tool = 'P';
-    char keys[] = "PLROTAC";
+    char keys[] = "PLROTACW";
     int xs[3];
     int ys[3];
     int clicks = 0;
+    char words[40];
 
     show_controls();
     tool_help(tool);
@@ -177,6 +181,9 @@ int main() {
             if (tool == 'T') {
                 needed = 3;
             }
+            if (tool == 'W') {
+                needed = 1;
+            }
             if (clicks < needed) {
                 cout << "now click point " << clicks + 1 << endl;
             }
@@ -184,6 +191,11 @@ int main() {
                 clicks = 0;
                 if (tool == 'C') {
                     crop(img, xs[0], ys[0], xs[1], ys[1]);
+                }
+                else if (tool == 'W') {
+                    cout << "type your text and press enter" << endl;
+                    read_text(img, words);
+                    text(img, words, xs[0], ys[0], size, colour);
                 }
                 else {
                     shape(img, tool, xs, ys, size, colour);
