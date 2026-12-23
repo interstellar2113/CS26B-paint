@@ -1,8 +1,8 @@
 # CS26B Paint Project
 
-**Name:**
+**Name:** Ayesha Shifa
 
-**Roll Number:**
+**Roll Number:** BSCS26094
 
 **Deadline:** 16 December 2026
 
@@ -123,16 +123,45 @@ will lose these marks.
 
 **How to use my program (controls):**
 
-- 
+- Compile with picture.cpp added to the command, for example `g++ paint.cpp picture.cpp helper.cpp -o paint_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm`
+- When the program starts, type the name of a 24-bit bmp file in the terminal (for example test.bmp) or type new for a white 800 by 600 canvas
+- Keys only work while the paint window is selected
+- Tools, press the key and then use the mouse: P pen, E eraser, L line, R rectangle, O circle, T triangle, A arc, C crop, W text
+- Pen and eraser: hold the left mouse button and move
+- Line, rectangle and crop: click two points
+- Circle and arc: click the centre, then a point on the edge (the arc is the top half of the circle)
+- Triangle: click the three corners
+- Text: click where it should start, type letters, digits and spaces in the window, Backspace deletes, Enter draws it
+- Changes to the whole picture: G grey, D red, N tint with the current colour, M mirror, B border, F frame, Z scale, X stretch
+- B, F, Z and X ask for a number: type it in the window and press Enter, the terminal shows the number as you type
+- 1 to 9 pick a colour (black, white, red, green, blue, yellow, orange, purple, brown) and right click picks the colour under the mouse
+- Up and down arrows change the brush size, which is also the line thickness and the text size
+- U undo, S save to output.bmp, Esc cancel, H show the controls again, Q quit
 
 **Features that work:**
 
-- 
+- Opening a 24-bit bmp file or starting with a blank canvas
+- All the required functions: stretch, scale, crop, border, frame, mirror, text, shape, rectangle, circle, triangle, arc, line, read_number, tint, grey, red
+- shape draws whichever shape tool is picked (line, rectangle, circle, triangle or arc) from the clicked points
+- read_number reads a number typed in the window, so the window never freezes
+- text uses a 5 by 7 font made of # and . patterns for A to Z and 0 to 9
+- border paints the edge of the picture in the current colour, frame makes the picture bigger and puts a brown and gold frame around it
+- scale changes the size by a percent and keeps the shape, stretch sets the width and height separately
+- grey makes every pixel the average of its red, green and blue, red keeps only the red part, tint mixes every pixel half and half with the current colour
 
 **Extra features (bonus):**
 
-- 
+- Undo with U
+- Saving the picture as output.bmp with S
+- Eraser
+- Right click colour picker
+- The pen joins the mouse positions with lines, so fast strokes have no gaps
+- Esc cancels a shape that is half clicked, a number or a text
 
 **Known problems / things that do not work:**
 
-- 
+- Shapes do not show a preview while you click the points, the shape appears after the last click
+- Undo only remembers the last change
+- Text only has capital letters, digits and spaces
+- The picture can not be bigger than 1000 by 1000, so scale, stretch and frame stop at that size
+- Only 24-bit bmp files stored bottom-up can be opened, any other file starts a blank canvas
