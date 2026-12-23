@@ -8,6 +8,7 @@ using namespace std;
 
 Picture temp;
 
+const int key_esc = 256;
 const int key_enter = 257;
 const int key_backspace = 259;
 
@@ -152,6 +153,69 @@ void line(Picture& img, int x1, int y1, int x2, int y2, int size, int colour[]) 
     }
 }
 
+void copy_picture(Picture& from, Picture& to) {
+    to.W = from.W;
+    to.H = from.H;
+    int y = 0;
+    while (y < from.H) {
+        int x = 0;
+        while (x < from.W) {
+            to.pic[y][x][0] = from.pic[y][x][0];
+            to.pic[y][x][1] = from.pic[y][x][1];
+            to.pic[y][x][2] = from.pic[y][x][2];
+            x++;
+        }
+        y++;
+    }
+}
+
+bool save_bmp(Picture& img, const char filename[]) {
+    ofstream file(filename, ios::out | ios::binary);
+    if (!file) {
+        return false;
+    }
+    int padding = (4 - (img.W * 3) % 4) % 4;
+    int row_size = img.W * 3 + padding;
+    char header[54];
+    int i = 0;
+    while (i < 54) {
+        header[i] = 0;
+        i++;
+    }
+    header[0] = 'B';
+    header[1] = 'M';
+    *((int*)&header[2]) = 54 + row_size * img.H;
+    *((int*)&header[10]) = 54;
+    *((int*)&header[14]) = 40;
+    *((int*)&header[18]) = img.W;
+    *((int*)&header[22]) = img.H;
+    header[26] = 1;
+    header[28] = 24;
+    *((int*)&header[34]) = row_size * img.H;
+    file.write(header, 54);
+    unsigned char row[3004];
+    i = 0;
+    while (i < img.H) {
+        int y = img.H - 1 - i;
+        int x = 0;
+        while (x < img.W) {
+            row[x * 3] = img.pic[y][x][2];
+            row[x * 3 + 1] = img.pic[y][x][1];
+            row[x * 3 + 2] = img.pic[y][x][0];
+            x++;
+        }
+        int p = 0;
+        while (p < padding) {
+            row[img.W * 3 + p] = 0;
+            p++;
+        }
+        file.write((char*)row, row_size);
+        i++;
+    }
+    file.close();
+    return true;
+}
+
 int get_radius(int x1, int y1, int x2, int y2) {
     int d = (x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1);
     int r = 0;
@@ -230,22 +294,6 @@ void shape(Picture& img, char tool, int xs[], int ys[], int size, int colour[]) 
     }
 }
 
-void copy_picture(Picture& from, Picture& to) {
-    to.W = from.W;
-    to.H = from.H;
-    int y = 0;
-    while (y < from.H) {
-        int x = 0;
-        while (x < from.W) {
-            to.pic[y][x][0] = from.pic[y][x][0];
-            to.pic[y][x][1] = from.pic[y][x][1];
-            to.pic[y][x][2] = from.pic[y][x][2];
-            x++;
-        }
-        y++;
-    }
-}
-
 void grey(Picture& img) {
     int y = 0;
     while (y < img.H) {
@@ -320,6 +368,10 @@ int read_number(Picture& img) {
             number = number / 10;
             digits--;
             cout << "number: " << number << endl;
+        }
+        if (is_key_pressed(key_esc)) {
+            cout << "cancelled" << endl;
+            return 0;
         }
         if (is_key_pressed(key_enter)) {
             return number;
@@ -501,6 +553,11 @@ void read_text(Picture& img, char words[]) {
             length--;
             words[length] = '\0';
             cout << "text: " << words << endl;
+        }
+        if (is_key_pressed(key_esc)) {
+            words[0] = '\0';
+            cout << "cancelled" << endl;
+            return;
         }
         if (is_key_pressed(key_enter)) {
             return;
